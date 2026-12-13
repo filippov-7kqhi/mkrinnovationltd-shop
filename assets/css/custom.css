@@ -1,0 +1,194 @@
+/* MKR Innovation: small additions to Tailwind utilities */
+
+:root {
+  --navy: #1F2A44;
+  --accent: #E4572E;
+  --accent-deep: #B93E1A;
+  --night: #111318;
+  --paper: #F6F4EF;
+  --muted: #555B66;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Programmatic focus targets (skip link, section jumps) */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Hero background */
+.hero-bg {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(60rem 30rem at 85% 10%, rgba(228, 87, 46, 0.16), transparent 60%),
+    radial-gradient(50rem 30rem at 0% 100%, rgba(31, 42, 68, 0.9), transparent 70%),
+    linear-gradient(180deg, #111318 0%, #151a28 100%);
+}
+
+/* Recording indicator blink (decorative) */
+.rec-dot {
+  animation: rec-blink 1.6s ease-in-out infinite;
+}
+@keyframes rec-blink {
+  0%, 60% { opacity: 1; }
+  80%, 100% { opacity: 0.25; }
+}
+
+/* Service cards */
+.service-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(31, 42, 68, 0.25);
+  box-shadow: 0 18px 40px -24px rgba(17, 19, 24, 0.35);
+}
+
+/* Bullet ticks */
+.tick {
+  position: relative;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1rem;
+  border-radius: 9999px;
+  background: rgba(228, 87, 46, 0.14);
+}
+.tick::after {
+  content: "";
+  position: absolute;
+  left: 0.39rem;
+  top: 0.22rem;
+  width: 0.3rem;
+  height: 0.55rem;
+  border: solid var(--accent-deep);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Legal dialogs */
+.legal-dialog {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: min(85vh, 52rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--night);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.legal-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.legal-dialog::backdrop {
+  background: rgba(17, 19, 24, 0.72);
+  backdrop-filter: blur(2px);
+}
+.legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(31, 42, 68, 0.12);
+  background: var(--paper);
+}
+.legal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 9999px;
+  color: var(--navy);
+}
+.legal-close:hover {
+  background: rgba(31, 42, 68, 0.08);
+}
+.legal-body {
+  overflow-y: auto;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #2a2f3a;
+}
+.legal-body h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.legal-body p + p {
+  margin-top: 0.75rem;
+}
+.legal-body ul {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  list-style: disc;
+}
+.legal-body li + li {
+  margin-top: 0.35rem;
+}
+.legal-body a {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .legal-head { padding: 1.5rem 2rem; }
+  .legal-body { padding: 1.75rem 2rem 2rem; }
+}
+
+/* Lock page scroll while a dialog is open */
+html.dialog-open {
+  overflow: hidden;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .service-card:hover {
+    transform: none;
+  }
+}
